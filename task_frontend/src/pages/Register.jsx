@@ -116,7 +116,7 @@ function Register() {
 
                 <p style={{ marginTop: "20px", fontSize: "14px" }}>
                     Already have an account?{" "}
-                    <a href="/" style={{ color: "#2563eb" }}>
+                    <a href="/login" style={{ color: "#2563eb" }}>
                         Login
                     </a>
                 </p>

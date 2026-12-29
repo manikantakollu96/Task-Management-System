@@ -70,8 +70,15 @@ function Login() {
                 {error && <p className="error-message">{error}</p>}
 
                 <button type="submit" disabled={loading}>
-                    {loading ? "Logging in..." : "Login"}
+                    {loading && <span className="login-spinner" aria-hidden="true" />}
+                    {loading ? "Connecting..." : "Login"}
                 </button>
+
+                {loading && (
+                    <p className="login-connection-message" role="status" aria-live="polite">
+                        Connecting to Server... Our server may take up to 60 seconds to start after inactivity. Please wait while we establish the connection. Thank you for your patience!
+                    </p>
+                )}
 
                 <p style={{ marginTop: "20px", fontSize: "14px" }}>
                     Don't have an account?{" "}
@@ -79,6 +86,21 @@ function Login() {
                         Register
                     </a>
                 </p>
+
+                <section className="login-demo-access" aria-labelledby="login-demo-title">
+                    <h4 id="login-demo-title">Demo Access</h4>
+                    <div className="login-demo-account">
+                        <strong>Admin Account</strong>
+                        <span>Email: admin@gmail.com</span>
+                        <span>Password: Admin@12345</span>
+                    </div>
+                    <div className="login-demo-account">
+                        <strong>Employee Account</strong>
+                        <span>Email: rahul@gmail.com</span>
+                        <span>Password: Employee@123</span>
+                    </div>
+                    <p>Use these demo credentials to explore the application. Provided for interview and evaluation purposes.</p>
+                </section>
             </form>
         </div>
     );
