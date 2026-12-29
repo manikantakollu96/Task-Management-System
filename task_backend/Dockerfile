@@ -5,8 +5,19 @@ WORKDIR /app
 
 COPY . .
 
-RUN for attempt in 1 2 3 4 5; do \
-      mvn clean package -DskipTests && exit 0; \
+RUN printf '%s\n' \
+      '<settings>' \
+      '  <mirrors>' \
+      '    <mirror>' \
+      '      <id>google-maven-central</id>' \
+      '      <name>Google-hosted Maven Central mirror</name>' \
+      '      <url>https://maven-central.storage-download.googleapis.com/maven2/</url>' \
+      '      <mirrorOf>central</mirrorOf>' \
+      '    </mirror>' \
+      '  </mirrors>' \
+      '</settings>' > /tmp/maven-settings.xml && \
+    for attempt in 1 2 3 4 5; do \
+      mvn -s /tmp/maven-settings.xml clean package -DskipTests && exit 0; \
       if [ "$attempt" -lt 5 ]; then \
         delay=$((attempt * 10)); \
         echo "Maven build failed; retrying in ${delay}s (attempt $((attempt + 1))/5)..."; \
