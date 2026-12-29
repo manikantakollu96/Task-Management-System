@@ -5,7 +5,15 @@ WORKDIR /app
 
 COPY . .
 
-RUN mvn clean package -DskipTests
+RUN for attempt in 1 2 3 4 5; do \
+      mvn clean package -DskipTests && exit 0; \
+      if [ "$attempt" -lt 5 ]; then \
+        delay=$((attempt * 10)); \
+        echo "Maven build failed; retrying in ${delay}s (attempt $((attempt + 1))/5)..."; \
+        sleep "$delay"; \
+      fi; \
+    done; \
+    exit 1
 
 # Run stage
 FROM eclipse-temurin:21-jre
